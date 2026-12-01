@@ -11,7 +11,8 @@ public final class TaxTable {
     }
 
     public static TaxTable load() {
-        return new TaxTable(Map.of("DE", 19, "FR", 20));
+        // rules: DE 19, FR 20, IE 23, "" (no country) 0, anything else throws
+        return new TaxTable(Map.of("DE", 19, "FR", 20, "IE", 23, "", 0));
     }
 
     public int rateFor(String country) {

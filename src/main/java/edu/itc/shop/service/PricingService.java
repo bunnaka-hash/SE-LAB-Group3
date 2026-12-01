@@ -1,6 +1,7 @@
 package edu.itc.shop.service;
 
 import edu.itc.shop.domain.Money;
+import edu.itc.shop.domain.Percent;
 import edu.itc.shop.domain.PriceLine;
 
 import java.math.BigDecimal;
@@ -21,6 +22,11 @@ public final class PricingService {
         BigDecimal vat = net.amount().multiply(BigDecimal.valueOf(rate))
                 .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
         return Money.of(net.amount().add(vat).toPlainString(), net.currency());
+    }
+
+    public Money discounted(Money net, Percent off) {
+        Objects.requireNonNull(off, "off");
+        return net.percentOff(off);
     }
 
     public List<PriceLine> breakdown(Money net, String country) {
