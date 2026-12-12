@@ -1,0 +1,14 @@
+# The "dev" profile: try the application on your own computer without installing anything.
+# "./mvnw spring-boot:run" switches it on (see the spring-boot-maven-plugin in pom.xml).
+spring:
+  datasource:
+    url: jdbc:h2:mem:shop-dev;DB_CLOSE_DELAY=-1     # in memory: the data is gone when the application stops
+    username: sa
+    password: ""
+
+shop:
+  jwt:
+    secret: dev-only-secret-dev-only-secret-dev-only    # for this profile only, never for a real server
+    ttl: 12h
+  price-api:
+    base-url: http://localhost:${server.port:8080}      # the stand-in price API inside the application

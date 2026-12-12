@@ -1,0 +1,23 @@
+# Settings of the real application. Real values come from environment variables; nothing secret is in this file.
+# "./mvnw spring-boot:run" adds application-dev.yml, your tests add src/test/resources/application-test.yml.
+spring:
+  application:
+    name: shop-tests
+  autoconfigure:
+    # Users come from JWTs only: no default user with a generated password
+    exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
+  datasource:
+    url: ${SHOP_DB_URL:jdbc:postgresql://localhost:5432/shop}
+    username: ${SHOP_DB_USER:shop}
+    password: ${SHOP_DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update          # Hibernate creates the table "product" when it is missing
+
+shop:
+  jwt:
+    secret: ${SHOP_JWT_SECRET:}                              # required, at least 32 bytes
+    ttl: 1h                                                  # how long a token is valid
+  price-api:
+    base-url: ${SHOP_PRICE_API_URL:http://localhost:9090}    # the external price API

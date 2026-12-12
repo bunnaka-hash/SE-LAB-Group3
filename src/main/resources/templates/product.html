@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${name} + ' · ITC Shop'">Product · ITC Shop</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.5; }
+    .bar { display: flex; justify-content: space-between; align-items: center; padding: .75rem 1.25rem;
+           border-bottom: 1px solid #8884; }
+    .brand { font-weight: 700; }
+    main { max-width: 40rem; margin: 2rem auto; padding: 0 1.25rem; }
+    h1 { margin: 0 0 .25rem; }
+    .muted { opacity: .7; }
+    .price { font-size: 1.75rem; font-weight: 700; margin: 1rem 0 .25rem; }
+    button { font: inherit; padding: .6rem 1.2rem; border: 0; border-radius: .5rem; cursor: pointer;
+             background: #0d6efd; color: #fff; }
+    button:disabled { background: #8888; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <span class="brand">ITC Shop</span>
+    <span>Cart: <span data-testid="cart-count" aria-live="polite">0</span></span>
+  </div>
+
+  <main>
+    <h1 th:text="${name}">Product name</h1>
+    <p class="muted">SKU <span data-testid="sku" th:text="${sku}">SKU-0</span></p>
+
+    <p class="price" data-testid="price" th:text="${price}">0,00 €</p>
+    <p data-testid="stock" th:text="${stock > 0} ? ${stock} + ' in stock' : 'Sold out'">0 in stock</p>
+
+    <button type="button" data-testid="add-to-cart" th:disabled="${stock == 0}">Add to cart</button>
+  </main>
+
+  <script>
+    // The cart lives in this page only: it counts the clicks on "Add to cart".
+    const button = document.querySelector('[data-testid="add-to-cart"]');
+    const count = document.querySelector('[data-testid="cart-count"]');
+    button.addEventListener('click', () => {
+      count.textContent = Number(count.textContent) + 1;
+    });
+  </script>
+</body>
+</html>

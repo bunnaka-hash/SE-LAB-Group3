@@ -1,0 +1,3 @@
+# The Maven wrapper scripts need the line endings of their operating system.
+/mvnw text eol=lf
+*.cmd text eol=crlf
