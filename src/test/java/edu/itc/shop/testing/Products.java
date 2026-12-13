@@ -1,6 +1,6 @@
 package edu.itc.shop.testing;
 
-import edu.itc.shop.service.Product;
+import edu.itc.shop.domain.Product;
 import static edu.itc.shop.testing.ProductBuilder.aProduct;
 
 public final class Products {
