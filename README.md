@@ -6,7 +6,7 @@ It is a small shop application that works, and it has **no tests at all**. Writi
 `src/test` is empty on purpose.
 
 > CI status: [![CI](https://github.com/bunnaka-hash/SE-LAB-Group3/actions/workflows/ci.yml/badge.svg?branch=task5)](https://github.com/bunnaka-hash/SE-LAB-Group3/actions/workflows/ci.yml?query=branch%3Atask5)
-> (green run: see the Actions tab, workflow **CI**, branch `task5`)
+> Green run: <https://github.com/bunnaka-hash/SE-LAB-Group3/actions/runs/49086466124>
 
 ## What you need
 
