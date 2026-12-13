@@ -1,0 +1,76 @@
+{
+  "consumer": {
+    "name": "shop"
+  },
+  "interactions": [
+    {
+      "comments": {
+        "testname": "edu.itc.shop.service.PriceClientPactTest.readsThePrice(MockServer)",
+        "text": [
+
+        ]
+      },
+      "description": "a request for the price of KB-01",
+      "key": "4665ede7",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "a price exists for KB-01"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/prices/KB-01"
+      },
+      "response": {
+        "body": {
+          "content": {
+            "amount": "49.90",
+            "currency": "EUR"
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$.amount": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.currency": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      },
+      "transport": "http",
+      "type": "Synchronous/HTTP"
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.7.5"
+    },
+    "pactSpecification": {
+      "version": "4.0"
+    }
+  },
+  "provider": {
+    "name": "price-api"
+  }
+}

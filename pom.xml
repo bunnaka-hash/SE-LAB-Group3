@@ -19,6 +19,7 @@
   <properties>
     <java.version>25</java.version>
     <jjwt.version>0.13.0</jjwt.version>
+    <excluded.groups>e2e</excluded.groups>
     <!-- Empty on purpose. It lets you write @{argLine} in the Surefire configuration (Task 3 hint)
          before JaCoCo exists; JaCoCo's prepare-agent fills it in Task 5. -->
     <argLine/>
@@ -139,6 +140,18 @@
       <artifactId>spring-boot-resttestclient</artifactId>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <groupId>au.com.dius.pact.consumer</groupId>
+      <artifactId>junit5</artifactId>
+      <version>4.7.5</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.microsoft.playwright</groupId>
+      <artifactId>playwright</artifactId>
+      <version>1.64.0</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <build>
@@ -215,6 +228,40 @@
             </configuration>
           </execution>
         </executions>
+      </plugin>
+      <!-- Challenge: tests tagged "e2e" are left out unless you pass -Dexcluded.groups= -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <excludedGroups>${excluded.groups}</excludedGroups>
+        </configuration>
+      </plugin>
+
+      <!-- Challenge: mutation testing of the domain and service packages. -->
+      <plugin>
+        <groupId>org.pitest</groupId>
+        <artifactId>pitest-maven</artifactId>
+        <version>1.22.0</version>
+        <dependencies>
+          <dependency>
+            <groupId>org.pitest</groupId>
+            <artifactId>pitest-junit5-plugin</artifactId>
+            <version>1.2.3</version>
+          </dependency>
+        </dependencies>
+        <configuration>
+          <targetClasses>
+            <param>edu.itc.shop.domain.*</param>
+            <param>edu.itc.shop.service.*</param>
+          </targetClasses>
+          <targetTests>
+            <param>edu.itc.shop.*Test</param>
+          </targetTests>
+          <outputFormats>
+            <param>HTML</param>
+          </outputFormats>
+        </configuration>
       </plugin>
     </plugins>
   </build>
