@@ -5,7 +5,8 @@ The starter project of **Lab-06: Testing in Java Web Applications (JUnit, Mockit
 It is a small shop application that works, and it has **no tests at all**. Writing them is the lab:
 `src/test` is empty on purpose.
 
-> CI status: _add the link to your green GitHub Actions run here (Task 5)._
+> CI status: [![CI](https://github.com/bunnaka-hash/SE-LAB-Group3/actions/workflows/ci.yml/badge.svg?branch=task5)](https://github.com/bunnaka-hash/SE-LAB-Group3/actions/workflows/ci.yml?query=branch%3Atask5)
+> Green run: <https://github.com/bunnaka-hash/SE-LAB-Group3/actions/runs/49086466124>
 
 ## What you need
 
